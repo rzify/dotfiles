@@ -1,114 +1,44 @@
-# rz — machine manifest. Rebuild a fresh Mac with: brew bundle --file=brew/Brewfile
-# Keep in sync after install/uninstall: brew bundle dump --file=brew/Brewfile --force --describe
-
-# ── Taps ──────────────────────────────────────────────────────────────────────
-tap "anomalyco/tap"
-tap "oven-sh/bun"
-tap "stripe/stripe-cli"
-tap "supabase/tap"
-
-# ── CLI core ──────────────────────────────────────────────────────────────────
-brew "bat"                   # cat with syntax highlighting
-brew "coreutils"
-brew "eza"                   # modern ls
-brew "fd"                    # modern find
-brew "fzf"                   # fuzzy finder
+tap "pear-devs/pear", trusted: true
+tap "supabase/tap", trusted: true
+tap "theboredteam/boring-notch", "https://github.com/TheBoredTeam/homebrew-boring-notch", trusted: true
+# Fast and simple Node.js version manager
+brew "fnm"
+# GitHub command-line tool
+brew "gh"
+# Distributed revision control system
 brew "git"
-brew "git-delta"             # pretty git diffs
-brew "gh"                    # GitHub CLI
-brew "just"                  # project command runner
-brew "ripgrep"               # rg — explicit leaf; don't let autoremove eat it
-brew "starship"              # prompt
-brew "stow"                  # dotfiles symlink manager
-brew "zoxide"                # smarter cd
-brew "mas"                   # Mac App Store CLI (installs need sudo since mas 7)
-brew "fzf-tab"                 # fzf-powered Tab completion
-brew "zsh-autopair"
-brew "zsh-autosuggestions"
-brew "zsh-completions"
-brew "zsh-history-substring-search"
-brew "zsh-syntax-highlighting"
-
-# ── Languages / runtimes / package managers ────────────────────────────────────
-brew "fnm"                     # Node version manager (reads .nvmrc)
-brew "oven-sh/bun/bun"       # explicit tap path — dump skips it under tap-trust
+# Fast, disk space efficient package manager
 brew "pnpm"
-brew "yarn"
-brew "python@3.14"
-brew "pipx"
-brew "uv"                    # fast Python installer
-brew "php"
-brew "composer"
-brew "cocoapods"             # iOS native deps (Expo prebuild)
-
-# ── Databases ───────────────────────────────────────────────────────────────────
-brew "libpq"
-
-# ── Dev tooling / cloud ───────────────────────────────────────────────────────────
-cask "vercel"                # Vercel CLI (native binary, no node needed)
-brew "stripe/stripe-cli/stripe"
-brew "supabase/tap/supabase"
-brew "copilot"               # AWS Copilot (ECS/Fargate)
-brew "anomalyco/tap/opencode"
-
-# ── Media / misc libs ──────────────────────────────────────────────────────────
-brew "ffmpeg"
-brew "fileicon"
-brew "librsvg"
-brew "poppler"
-
-# ── GUI apps (cask) ──────────────────────────────────────────────────────────────
-cask "ghostty"               # terminal (primary — stock defaults, no config)
-cask "visual-studio-code"    # editor
-cask "helium-browser"        # Chromium daily browser (Arc successor candidate)
-cask "rectangle"             # window snapping (chosen over AeroSpace tiling)
-cask "raycast"               # launcher / clipboard (Cmd+Shift+M) / window / AI
-cask "karabiner-elements"    # keyboard remap
-cask "alt-tab"               # window switcher
-cask "claude-code"
-cask "orbstack"              # Docker runtime (replaced Docker Desktop)
-cask "bitwarden"             # password manager (you also run 1Password)
-cask "1password"
-cask "obsidian"              # personal KB
-cask "notion"                # team docs (auto-start disabled)
-cask "figma"
-cask "fork"                  # git GUI
-cask "google-chrome"         # DevTools browser
-cask "slack"
-cask "whatsapp"
-cask "tailscale-app"         # mesh VPN
-cask "pictogram"             # custom app-icon tool
-
-# ── Fonts ─────────────────────────────────────────────────────────────────────────
-cask "font-geist-mono"
+# Cross-shell prompt for astronauts
+brew "starship"
+# Terminal multiplexer
+brew "tmux"
+# Supabase CLI
+brew "supabase/tap/supabase", trusted: true
+# Open source desktop password manager with encrypted vault and autofilling
+cask "bitwarden"
+# Not so boring notch That Rocks
+cask "theboredteam/boring-notch/boring-notch", trusted: true
+# Window peeking utility app
+cask "dockdoor"
+# Drag and drop file shelf
+cask "droppy"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
-
-# ── Recommended, not yet installed — uncomment to adopt ─────────────────────────────
-# cask "zen-browser"         # minimal Firefox-based daily driver
-# brew "btop"                # terminal system monitor
-# brew "pgcli"               # postgres REPL w/ autocomplete
-# brew "mycli"               # mysql REPL w/ autocomplete
-# brew "llm"                 # scriptable LLM in the terminal (simonw)
-
-# ── VS Code extensions ──────────────────────────────────────────────────────────────
-vscode "anotherglitchinthematrix.monochrome"
-vscode "ovcharovcoder.vespera-theme"
-vscode "anthropic.claude-code"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
+# Knowledge base that works on top of a local folder of plain text Markdown files
+cask "obsidian"
+# Replacement for Docker Desktop
+cask "orbstack"
+# Pear Desktop App
+cask "pear-devs/pear/pear-desktop", trusted: true
+# Application launcher and productivity tool
+cask "tinycast"
+# Rust-based terminal
+cask "warp"
 vscode "bradlc.vscode-tailwindcss"
-vscode "christian-kohler.path-intellisense"
 vscode "dbaeumer.vscode-eslint"
 vscode "eamodio.gitlens"
 vscode "esbenp.prettier-vscode"
-vscode "github.vscode-github-actions"
-vscode "github.vscode-pull-request-github"
-vscode "gruntfuggly.todo-tree"
-vscode "kickbacksai.kickbacks-ai"
-vscode "miguelsolorio.symbols"
-vscode "mikestead.dotenv"
-vscode "ms-azuretools.vscode-containers"
-vscode "ms-azuretools.vscode-docker"
-vscode "prisma.prisma"
-vscode "streetsidesoftware.code-spell-checker"
-vscode "usernamehw.errorlens"
-vscode "wallabyjs.console-ninja"
-vscode "yoavbls.pretty-ts-errors"
+vscode "supabase.vscode-supabase-extension"
