@@ -1,0 +1,24 @@
+name: Monochrome
+accent: '#8e8e93'
+background: '#000000'
+foreground: '#f2f2f2'
+details: darker
+terminal_colors:
+  normal:
+    black: '#1c1c1e'
+    red: '#b0b0b0'
+    green: '#c8c8c8'
+    yellow: '#d6d6d6'
+    blue: '#9a9a9f'
+    magenta: '#bdbdc2'
+    cyan: '#cfcfd4'
+    white: '#e5e5ea'
+  bright:
+    black: '#636366'
+    red: '#c7c7cc'
+    green: '#dcdcdc'
+    yellow: '#ececec'
+    blue: '#aeaeb2'
+    magenta: '#d1d1d6'
+    cyan: '#e0e0e5'
+    white: '#ffffff'
